@@ -1,0 +1,38 @@
+{
+    "x64":  {
+                "fd":  {
+                           "sha256":  "e3257d48e29a6be965187dbd24ce9af564e0fe67b3e73c9bdcd180f4ec11bdde",
+                           "url":  "https://github.com/sharkdp/fd/releases/download/v10.4.2/fd-v10.4.2-x86_64-unknown-linux-musl.tar.gz"
+                       },
+                "rg":  {
+                           "sha256":  "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599",
+                           "url":  "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz"
+                       },
+                "python":  {
+                               "sha256":  "f2d2199eb25880e07863b391cf7124e7ffa1338b0d65600dfcec117c4223a7fb",
+                               "url":  "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.13.18%2B20261110-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+                           },
+                "node":  {
+                             "url":  "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.xz",
+                             "sha256":  "382e7f8a496c242fcfa2063d23d7904cb5b0629a6cb059e26548f047511e41ae"
+                         }
+            },
+    "arm64":  {
+                  "fd":  {
+                             "sha256":  "6c51f7c5446b3338b1e401ff15dc194c590bb2fa64fd43ff3278300f073adec5",
+                             "url":  "https://github.com/sharkdp/fd/releases/download/v10.4.2/fd-v10.4.2-aarch64-unknown-linux-gnu.tar.gz"
+                         },
+                  "rg":  {
+                             "sha256":  "2b661c6ef508e902f388e9098d9c4c5aca72c87b55922d94abdba830b4dc885e",
+                             "url":  "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-aarch64-unknown-linux-gnu.tar.gz"
+                         },
+                  "python":  {
+                                 "sha256":  "55c00325f7c1fddf325dfc621aabdfbbac4dc54adda224af88ec411dc12db239",
+                                 "url":  "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.13.18%2B20261110-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz"
+                             },
+                  "node":  {
+                               "url":  "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-arm64.tar.xz",
+                               "sha256":  "47740c479c839dec174bfffccda8207540211c4d33031759fa168472f2fa6420"
+                           }
+              }
+}
