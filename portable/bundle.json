@@ -1,11 +1,11 @@
 {
-  "tag": "portable-1.12.0-github-20261231",
+  "tag": "portable-1.12.0-ste-0.2.0-20261231",
   "asset": "pi-windows-x64.zip",
-  "sha256": "2d2ce85ececb2aece7ca324a75ffaf6e0854597a898ec28779534da22467dc1b",
+  "sha256": "1f0be894a229961dffb84db40982e87e1402d971d72ddc664517da93fc52a068",
   "platform": "win32-x64",
   "piVersion": "1.12.0",
-  "sourceCommit": "a1328d92abe6109ba75e6f96a57492c2d5a5c0a4",
-  "distributionCommit": "a1328d92abe6109ba75e6f96a57492c2d5a5c0a4",
+  "sourceCommit": "d2a64dfe2a0f6ef6a311cda9fbf332a8c3a83473",
+  "distributionCommit": "d2a64dfe2a0f6ef6a311cda9fbf332a8c3a83473",
   "nodeVersion": "26.15.1",
   "pythonVersion": "3.13.17"
 }

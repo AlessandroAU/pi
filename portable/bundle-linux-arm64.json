@@ -1,11 +1,11 @@
 {
-  "tag": "portable-1.12.0-github-20261231",
+  "tag": "portable-1.12.0-ste-0.2.0-20261231",
   "asset": "pi-linux-arm64.zip",
-  "sha256": "9114b969fa35d02e46069a663d65a410ffe703a721e711d187fb4abbecfb1676",
+  "sha256": "d6f985589ce4f4f8c39c51e227d72a4b22d8e1a5ad8215c1747baa44e2ddcdbb",
   "platform": "linux-arm64",
   "piVersion": "1.12.0",
-  "sourceCommit": "a1328d92abe6109ba75e6f96a57492c2d5a5c0a4",
-  "distributionCommit": "a1328d92abe6109ba75e6f96a57492c2d5a5c0a4",
+  "sourceCommit": "d2a64dfe2a0f6ef6a311cda9fbf332a8c3a83473",
+  "distributionCommit": "d2a64dfe2a0f6ef6a311cda9fbf332a8c3a83473",
   "nodeVersion": "26.15.1",
   "pythonVersion": "3.13.18"
 }
