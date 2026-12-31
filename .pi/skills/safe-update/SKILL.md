@@ -66,6 +66,8 @@ Verify the actual launcher reports the intended version and starts without exten
 
 Run focused tests appropriate to changed behavior under AGENTS.md. Do not run `npm test`, the full vitest suite, or paid/provider-backed smoke tests without the required authorization. Do not claim interactive functionality was tested from a help/version check.
 
+For this fork's STE extension or a Pi upgrade that will host it, run `node --test test/extension.test.mjs test/sweep.test.mjs` from `extensions/pi-ste-writing` with Python 3 available. Verify the launcher loads exactly one writing extension and both `ste_lint` and `ste_sweep`. The repository package is `pi-ste-writing-local`. Preserve the profile's choice of checkout or bundled copy.
+
 On failure, stop before presenting the installation as complete. Diagnose the failure or restore only changes made by this update using the recorded baseline. Do not use a broad reset or delete user data as a rollback strategy.
 
 ## Record the outcome

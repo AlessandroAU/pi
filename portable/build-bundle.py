@@ -8,6 +8,7 @@ import subprocess
 import sys
 import zipfile
 from archive_bundle import archive_bundle
+from writing import check_writing, extension_sources
 
 
 def read_json(path):
@@ -41,9 +42,10 @@ def main():
         parser.error("--python-zip is required for Windows")
     if args.platform.startswith("linux-") and not args.python_root:
         parser.error("--python-root is required for Linux")
+    repo = args.repo.resolve()
+    check_writing(repo)
     root = args.out.resolve()
     root.mkdir(parents=True, exist_ok=False)
-    repo = args.repo.resolve()
     agent = args.agent.resolve()
     inventory = []
     copies = {}
@@ -115,15 +117,8 @@ def main():
     copy_package(repo / "packages" / "coding-agent", host_modules)
     settings = read_json(agent / "settings.json")
     package_paths = []
-    for package in settings.get("packages", []):
-        if not isinstance(package, str):
-            raise RuntimeError("Filtered extension sources need an explicit portable mapping")
-        if package.startswith("npm:"):
-            name = package[4:]
-            source = agent / "npm" / "node_modules" / name
-        else:
-            source = (agent / package).resolve()
-            name = read_json(source / "package.json")["name"]
+    for source in extension_sources(repo, agent, settings.get("packages", [])):
+        name = read_json(source / "package.json")["name"]
         copy_package(source, root / "profile" / "npm" / "node_modules")
         package_paths.append("./npm/node_modules/" + name)
     # Leave model selection and provider configuration to the receiving installation.

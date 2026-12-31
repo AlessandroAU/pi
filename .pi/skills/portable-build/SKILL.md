@@ -16,6 +16,7 @@ Inspect Git status, remotes, source revision, compiled version, Node version/arc
 Read these files:
 
 - `portable/build-bundle.py`: selects package files, copies installed dependencies, generates the profile and launcher, then calls the archiver.
+- `portable/writing.py` tests and selects the single STE extension from `extensions/pi-ste-writing`. Run its focused Node tests with Python 3 on the build host even when reusing previously verified platform files. Check the package version and both MIT notices in each archive.
 - `portable/archive_bundle.py`: generates per-file SHA256 hashes, the ZIP, and its checksum sidecar.
 - `portable/verify-bundle.mjs`: checks extension loading from inside an extracted bundle.
 - `install.py`, `portable/test_install.py`, `portable/bundle.json`, and `portable/README.md`: installation, tests, pinned release metadata, and user instructions.

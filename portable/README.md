@@ -6,10 +6,13 @@ extensions. No npm install or build is needed on the destination machine.
 The 2026-12-31 snapshot uses Pi 1.12.0 with local security patches for
 `ws` and `minimatch`, Node 26.15.1 and the Pi 1.12.0 model catalog.
 It includes `pi-subagents` 0.91.0, `pi-token-speed` 0.14.0,
-`pi-ste-writing` 0.1.0 and `@juicesharp/rpiv-ask-user-question` 2.16.0.
+`pi-ste-writing-local` 0.2.0 and `@juicesharp/rpiv-ask-user-question` 2.16.0.
 Bigpowers is excluded. Existing installations keep their own profiles.
 Check custom tool permissions when upgrading because Subagents now uses
 separate tools for launching, inspecting and controlling agents.
+
+The builder tests and packages the [STE writing extension](../extensions/pi-ste-writing/README.md)
+from this checkout. Its README explains how to load the source directly during development.
 
 Install Python 3.11 or newer. Clone this repository or extract the
 [GitHub source ZIP](https://github.com/AlessandroAU/pi/archive/refs/heads/main.zip).
@@ -51,7 +54,7 @@ release being replaced together.
 
 The bundle contains Node, an embedded Python interpreter for the writing tools,
 Pi's compiled packages, installed npm runtime dependencies, extension resources,
-and the local writing extension as it existed when packaged. Package licenses are
+and the writing extension from the recorded source revision. Package licenses are
 retained. `inventory.json` identifies the source revision and package versions.
 New installations retain the tokens-per-second display and use Pi's built-in model catalog and default selection.
 The builder skips the source profile's `models.json`, provider, model and

@@ -1,0 +1,44 @@
+{
+  "name": "pi-ste-writing-local",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Technical writing for Pi with automatic checks for changes to requirements, commands and values.",
+  "keywords": [
+    "pi-package",
+    "pi-skill",
+    "pi-extension",
+    "ste",
+    "asd-ste100",
+    "simplified-technical-english",
+    "writing",
+    "documentation",
+    "ai-slop"
+  ],
+  "license": "MIT",
+  "pi": {
+    "extensions": [
+      "./extensions/ste.ts"
+    ],
+    "skills": [
+      "./skills"
+    ],
+    "prompts": [
+      "./prompts"
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/extension.test.mjs test/sweep.test.mjs",
+    "lint": "python3 skills/ste-writing/ste-lint.py README.md prompts/*.md skills/ste-sweep/SKILL.md"
+  },
+  "files": [
+    "extensions",
+    "lib",
+    "THIRD-PARTY.txt",
+    "skills",
+    "prompts",
+    "ste-targets.json",
+    "README.md",
+    "LICENSE"
+  ]
+}

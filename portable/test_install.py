@@ -14,9 +14,27 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import install
 from portable.archive_bundle import archive_bundle
+from portable.writing import extension_sources
 
 
 class InstallerTests(unittest.TestCase):
+    def test_packaging_uses_the_checkout_writing_extension_exactly_once(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary).resolve()
+            agent = repo / "profile"
+            writing = repo / "extensions" / "pi-ste-writing"
+            other = agent / "other"
+            for folder, name in [(agent / "npm/node_modules/pi-ste-writing", "pi-ste-writing"),
+                                 (agent / "local", "pi-ste-writing-local"), (other, "other")]:
+                folder.mkdir(parents=True)
+                (folder / "package.json").write_text(json.dumps({"name": name}), encoding="utf-8")
+            for entries, expected in [(["./other"], [other, writing]),
+                                      (["npm:pi-ste-writing", "./other", "./local"], [writing, other]),
+                                      (["./local"], [writing])]:
+                self.assertEqual(list(extension_sources(repo, agent, entries)), expected)
+            with self.assertRaisesRegex(RuntimeError, "Filtered"):
+                list(extension_sources(repo, agent, [{"source": "./local"}]))
+
     def test_public_github_download_needs_no_git_or_token(self):
         with tempfile.TemporaryDirectory() as temporary:
             destination = Path(temporary) / "bundle.zip"
